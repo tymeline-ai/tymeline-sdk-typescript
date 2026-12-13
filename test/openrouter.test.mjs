@@ -114,7 +114,7 @@ test("localhost flow: any port, state checked, exchanged", async () => {
     timeoutMs: 10000,
     openBrowser: async (url) => {
       const params = new URL(url).searchParams;
-      const target = `${params.get("callback_url")}?code=${FAKE_CODE}` +
+      const target = `${params.get("callback_url").replace("localhost", "127.0.0.1")}?code=${FAKE_CODE}` +
         `&state=${params.get("state")}`;
       const resp = await fetch(target);
       assert.equal(resp.status, 200);
@@ -132,7 +132,7 @@ test("localhost flow rejects state mismatch without exchanging", async () => {
       timeoutMs: 10000,
       openBrowser: async (url) => {
         const callback = new URL(url).searchParams.get("callback_url");
-        await fetch(`${callback}?code=${FAKE_CODE}&state=wrong`);
+        await fetch(`${callback.replace("localhost", "127.0.0.1")}?code=${FAKE_CODE}&state=wrong`);
       },
     }),
     (err) => err.code === "openrouter_state_mismatch",
