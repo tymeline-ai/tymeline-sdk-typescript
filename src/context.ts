@@ -29,7 +29,7 @@ export interface ContextRequest {
   projectId?: string;
   projectIds?: string[];
   filters?: ContextFilters;
-  /** Recall debug (Q2): adds scores/exclusions, never changes ranking. */
+  /** Recall debug: adds scores/exclusions, never changes ranking. */
   debug?: boolean;
   includeProvenance?: boolean;
   tokenizer?: string;

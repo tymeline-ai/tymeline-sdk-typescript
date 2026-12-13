@@ -19,6 +19,7 @@
  * routing profile (zdr: true, data_collection: "deny"); options cannot
  * weaken them. Auto Router (openrouter/auto) is the default model.
  */
+import { randomBytes } from "node:crypto";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 
@@ -79,9 +80,7 @@ export function startOpenRouterConnect(
 }
 
 function randomState(): string {
-  const bytes = new Uint8Array(16);
-  globalThis.crypto.getRandomValues(bytes);
-  return Buffer.from(bytes).toString("base64url");
+  return randomBytes(16).toString("base64url");
 }
 
 export interface OpenRouterRequestOptions {

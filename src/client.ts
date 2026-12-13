@@ -354,7 +354,7 @@ export class TymelineClient {
   /**
    * Capture content intended for global memory. The event is recorded
    * in the project (sensitive by default) and a promotion is proposed;
-   * nothing reaches global memory without human approval (Q4).
+   * nothing reaches global memory without human approval.
    */
   async rememberGlobal(
     projectId: string,
