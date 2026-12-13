@@ -1,0 +1,56 @@
+{
+  "name": "@tymeline/sdk",
+  "version": "0.7.1",
+  "description": "TypeScript SDK for Tymeline, the portable Markdown-vault memory platform",
+  "license": "Apache-2.0",
+  "author": "Mr Palmer",
+  "homepage": "https://github.com/tymeline-ai/tymeline-sdk-typescript",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tymeline-ai/tymeline-sdk-typescript.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tymeline-ai/tymeline-sdk-typescript/issues"
+  },
+  "keywords": [
+    "ai",
+    "agents",
+    "memory",
+    "mcp",
+    "markdown",
+    "llm",
+    "sdk",
+    "persistent-memory"
+  ],
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepublishOnly": "npm run build",
+    "pretest": "npm run build",
+    "test": "node --test test/sdk.test.mjs test/openrouter.test.mjs test/keystore.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}

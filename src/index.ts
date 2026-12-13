@@ -1,0 +1,240 @@
+/**
+ * Tymeline TypeScript SDK.
+ *
+ * Tymeline is a portable memory platform built on an openly documented
+ * Markdown vault format. This SDK speaks REST API v1 and mirrors the
+ * Python SDK: capture filters redact secrets before anything leaves
+ * the process, writes are idempotent across retries, and undeliverable
+ * writes spool durably to disk for ordered replay.
+ */
+
+export { TymelineClient, VERSION, API_VERSION } from "./client.js";
+export {
+  assembleContext,
+  buildContextBody,
+  getBriefingWithSummary,
+} from "./context.js";
+export type {
+  BriefingOptions,
+  ContextBlock,
+  ContextDebugCandidate,
+  ContextFilters,
+  ContextProvenance,
+  ContextRequest,
+  ContextResponse,
+  ScoreComponents,
+} from "./context.js";
+export {
+  approveGraphEdge,
+  decideGraphApproval,
+  editRelationship,
+  graphCommunities,
+  graphImportance,
+  graphNeighbours,
+  graphPath,
+  graphSubgraph,
+  listGraphApprovals,
+  proposeGraphEdge,
+  rejectGraphEdge,
+} from "./graph.js";
+export type {
+  CommunitiesOptions,
+  CommunitiesResponse,
+  CommunitySummary,
+  GraphApproval,
+  GraphApprovalsResponse,
+  GraphEdge,
+  GraphNode,
+  ImportanceEntry,
+  ImportanceOptions,
+  ImportanceResponse,
+  NeighboursOptions,
+  NeighboursResponse,
+  PathOptions,
+  PathResponse,
+  RelationshipEditResult,
+  SubgraphOptions,
+  SubgraphResponse,
+  Supernode,
+  SupernodeEdgeAggregate,
+} from "./graph.js";
+export {
+  WEBHOOK_EVENT_TYPES,
+  WEBHOOK_REPLAY_TOLERANCE_SECONDS,
+  createWebhook,
+  deleteWebhook,
+  getWebhook,
+  listWebhookDeliveries,
+  listWebhooks,
+  parseWebhookEvent,
+  redeliverWebhook,
+  rotateWebhookSecret,
+  updateWebhook,
+  verifyWebhookSignature,
+  webhookEventTypes,
+} from "./webhooks.js";
+export type {
+  CreateWebhookOptions,
+  ListDeliveriesOptions,
+  ListWebhooksOptions,
+  UpdateWebhookOptions,
+  WebhookAttempt,
+  WebhookDeliveriesPage,
+  WebhookDelivery,
+  WebhookEvent,
+  WebhookEventType,
+  WebhookEventTypesResponse,
+  WebhookRequestFn,
+  WebhookRequestOptions,
+  WebhookSubscription,
+} from "./webhooks.js";
+export { Session } from "./session.js";
+export type {
+  ActionOptions,
+  SessionEndResult,
+  SessionOptions,
+  TaskStateOptions,
+} from "./session.js";
+export {
+  OAUTH_SCOPES,
+  buildAuthorizeUrl,
+  codeChallengeFor,
+  exchangeCode,
+  generatePkcePair,
+  refreshTokens,
+  revokeToken,
+  startAuthorization,
+} from "./oauth.js";
+export type {
+  AuthorizationRequest,
+  AuthorizeUrlOptions,
+  ExchangeCodeOptions,
+  OAuthRequestOptions,
+  PKCEPair,
+  RefreshTokensOptions,
+  RevokeTokenOptions,
+  StartAuthorizationOptions,
+} from "./oauth.js";
+export {
+  CaptureFiltered,
+  TymelineAuthError,
+  TymelineError,
+  TymelineHandoverValidationError,
+  TymelineNetworkError,
+  TymelineNotFoundError,
+  TymelinePermissionError,
+  TymelineRateLimitError,
+  TymelineServerError,
+  TymelineValidationError,
+  errorFromHttp,
+} from "./errors.js";
+export type { TymelineErrorDict, TymelineErrorOptions } from "./errors.js";
+export { REDACTED, SECRET_PATTERNS, redactSecrets } from "./redaction.js";
+export { Spool, SpoolError, parseSpoolKey } from "./spool.js";
+export type { SpoolEntry, SpoolKind, SpoolOptions } from "./spool.js";
+export type {
+  Ack,
+  AdoptedSessionResult,
+  AgentEntry,
+  AgentKind,
+  AgentListResponse,
+  AppendTimelineOptions,
+  Briefing,
+  ClientOptions,
+  ContinuityInfo,
+  CorrectionResult,
+  CreateSessionOptions,
+  EventRecord,
+  EventStatus,
+  EventType,
+  FetchFn,
+  FetchInitLike,
+  FetchResponseLike,
+  FilteredResult,
+  FlushEntryResult,
+  FlushEntryStatus,
+  FlushResult,
+  FlushSpoolOptions,
+  HandoverPayload,
+  HandoverResult,
+  HealthResult,
+  InProgressEntry,
+  IssueKeyOptions,
+  IssuedKey,
+  KeyListResponse,
+  KeyMetadata,
+  ProjectState,
+  PromotionResult,
+  RecordEventOptions,
+  RegisterAgentOptions,
+  Relationships,
+  RememberGlobalOptions,
+  RememberGlobalResult,
+  RememberOptions,
+  ResumeInfo,
+  RevokeKeyResult,
+  RotateKeyOptions,
+  Scope,
+  SearchFilters,
+  SearchResponse,
+  SearchResultItem,
+  Sections,
+  Sensitivity,
+  SessionListResponse,
+  SessionRecord,
+  SpooledResult,
+  StructuredHandoverOptions,
+  SupersedingHandoverResult,
+  SweepResult,
+  TimelineFilters,
+  TimelineItem,
+  TimelinePage,
+  TokenProvider,
+  TokenRefreshCallback,
+  TokenRefresher,
+  TokenResponse,
+  UpdateAgentOptions,
+  VerifyResult,
+  WriteResult,
+} from "./types.js";
+
+export {
+  ATTRIBUTION_REFERER,
+  ATTRIBUTION_TITLE,
+  DEFAULT_KEY_LABEL,
+  OPENROUTER_AUTH_URL,
+  OPENROUTER_BASE_URL,
+  OPENROUTER_DEFAULT_MODEL,
+  OpenRouterConnection,
+  OpenRouterTransport,
+  connectOpenRouterHeadless,
+  connectOpenRouterLocalhost,
+  exchangeOpenRouterCode,
+  startOpenRouterConnect,
+} from "./openrouter.js";
+export type {
+  ChatMessage,
+  ChatOptions,
+  ChatResult,
+  ConnectHeadlessOptions,
+  ConnectLocalhostOptions,
+  OpenRouterConnectRequest,
+  OpenRouterRequestOptions,
+  OpenRouterTransportOptions,
+  StartOpenRouterConnectOptions,
+} from "./openrouter.js";
+export {
+  DEFAULT_KEY_ACCOUNT,
+  InMemoryKeyStore,
+  KEYSTORE_SERVICE,
+  KeyringKeyStore,
+  defaultKeyStore,
+  deleteOpenRouterKey,
+  loadOpenRouterKey,
+  storeOpenRouterKey,
+} from "./keystore.js";
+export type {
+  KeyStore,
+  KeyringEntryLike,
+  KeyringModuleLike,
+} from "./keystore.js";
